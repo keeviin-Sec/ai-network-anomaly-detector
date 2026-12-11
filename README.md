@@ -130,25 +130,9 @@ Windows: python -m src.pcap_to_zeek data\captura_real.pcap data\conn_real.csv
 
 Analizar en la interfaz web:
 
-Selecciona "Subir log real de Zeek (conn.log / .csv)" en la barra lateral, carga data/conn_real.csv (o un archivo conn.log nativo de Zeek en JSON) y presiona 🚀 Entrenar Modelo y Detectar.
+Selecciona "Subir log real de Zeek (conn.log / .csv)" en la barra lateral, carga data/conn_real.csv (o un archivo conn.log nativo de Zeek en JSON) y presiona  Entrenar Modelo y Detectar.
 
 Exportar Reporte: Haz clic en  Exportar Reporte NDR (.md) al final de la página para guardar el informe ejecutivo y técnico en la carpeta reports/.
-
- Estructura del Proyecto
-
-ai-network-anomaly-detector/
-├── app.py                      # Dashboard interactivo Streamlit + Plotly
-├── config/
-│   └── prompts.py              # System Prompt especializado en NDR y Threat Hunting
-├── src/
-│   ├── zeek_processor.py       # Feature Engineering y generador de tráfico base + ataques
-│   ├── anomaly_model.py        # Entrenamiento Isolation Forest y cálculo de métricas ML
-│   ├── soc_interpreter.py      # Perfilado de tráfico e interpretación SOC con Gemini
-│   └── pcap_to_zeek.py         # Conversor de paquetes .pcap a flujos tabulares tipo Zeek
-├── data/                       # Datasets de prueba y capturas convertidas
-├── reports/                    # Reportes NDR exportados en formato Markdown
-├── .env.example                # Plantilla de configuración de variables de entorno
-└── requirements.txt            # Dependencias del proyecto
 
 
 Aviso Ético
