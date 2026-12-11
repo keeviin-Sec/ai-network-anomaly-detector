@@ -4,25 +4,6 @@ Sistema de Detección y Respuesta de Red (NDR / UEBA) basado en comportamiento q
 
 A diferencia de los sistemas IDS tradicionales basados únicamente en firmas estáticas, este motor aprende la línea base de comunicación de la red y aísla desviaciones estadísticas (como Exfiltración de Datos, C2 Beaconing o Movimiento Lateral / Escaneos) sin requerir reglas escritas a mano ni etiquetas previas.
 
-Arquitectura del Sistema
-
-[Tráfico de Red (.pcap / Zeek conn.log / Simulación)]
-                         │
-                         ▼
-   [1. src/pcap_to_zeek.py]      ──► (Opcional) Convierte capturas .pcap reales
-                         │           a flujos bidireccionales estilo Zeek CSV
-                         ▼
-   [2. src/zeek_processor.py]    ──► Ingeniería de Características (Feature Engineering):
-                         │           ratios de bytes, tasa de transferencia y paquetes
-                         ▼
-   [3. src/anomaly_model.py]     ──► Entrenamiento Isolation Forest (scikit-learn)
-                         │           + StandardScaler y cálculo de Anomaly Score
-                         ▼
-   [4. src/soc_interpreter.py]   ──► Resumen de línea base + Diagnóstico SOC/MITRE ATT&CK
-                         │           con reintentos automáticos ante saturación de API
-                         ▼
-            [5. app.py]          ──► Dashboard Streamlit + Gráficas Plotly + Reporte .md
-
 
 Capacidades Principales
 
