@@ -1,0 +1,9 @@
+scikit-learn
+pandas
+numpy
+plotly
+google-genai
+pydantic
+streamlit
+python-dotenv
+scapy
